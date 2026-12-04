@@ -1,0 +1,15 @@
+D:\project1\SmartBadminton.Application\bin\Debug\net8.0\SmartBadminton.Application.deps.json
+D:\project1\SmartBadminton.Application\bin\Debug\net8.0\SmartBadminton.Application.dll
+D:\project1\SmartBadminton.Application\bin\Debug\net8.0\SmartBadminton.Application.pdb
+D:\project1\SmartBadminton.Application\bin\Debug\net8.0\SmartBadminton.Domain.dll
+D:\project1\SmartBadminton.Application\bin\Debug\net8.0\SmartBadminton.Domain.pdb
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.csproj.AssemblyReference.cache
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.AssemblyInfoInputs.cache
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.AssemblyInfo.cs
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.csproj.CoreCompileInputs.cache
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBad.1B7FA4AB.Up2Date
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.dll
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\refint\SmartBadminton.Application.dll
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\SmartBadminton.Application.pdb
+D:\project1\SmartBadminton.Application\obj\Debug\net8.0\ref\SmartBadminton.Application.dll

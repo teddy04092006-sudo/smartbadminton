@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SmartBadminton.Application/SmartBadminton.Application.csproj" />
+  <Project Path="SmartBadminton.Domain/SmartBadminton.Domain.csproj" />
+  <Project Path="SmartBadminton.Infrastructure/SmartBadminton.Infrastructure.csproj" />
+  <Project Path="SmartBadminton.Tests/SmartBadminton.Tests.csproj" />
+  <Project Path="SmartBadminton.Web/SmartBadminton.Web.csproj" />
+</Solution>

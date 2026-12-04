@@ -1,0 +1,11 @@
+D:\project1\SmartBadminton.Domain\bin\Debug\net8.0\SmartBadminton.Domain.deps.json
+D:\project1\SmartBadminton.Domain\bin\Debug\net8.0\SmartBadminton.Domain.dll
+D:\project1\SmartBadminton.Domain\bin\Debug\net8.0\SmartBadminton.Domain.pdb
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.AssemblyInfoInputs.cache
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.AssemblyInfo.cs
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.csproj.CoreCompileInputs.cache
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.dll
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\refint\SmartBadminton.Domain.dll
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\SmartBadminton.Domain.pdb
+D:\project1\SmartBadminton.Domain\obj\Debug\net8.0\ref\SmartBadminton.Domain.dll

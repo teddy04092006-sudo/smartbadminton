@@ -1,0 +1,92 @@
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.timeline-table {
+    font-size: 0.85rem;
+    border-collapse: separate;
+    border-spacing: 2px;
+}
+
+.timeline-table th {
+    background-color: #1e293b;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px 8px;
+    border-radius: 6px;
+}
+
+.time-col {
+    width: 95px;
+    font-weight: 600;
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 4px;
+}
+
+.time-col.peak-hour {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.slot-cell {
+    height: 38px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    vertical-align: middle;
+    text-align: center;
+    padding: 4px 6px;
+}
+
+.slot-cell:hover {
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.slot-available {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px dashed #86efac;
+}
+
+.slot-available:hover {
+    background-color: #bbf7d0;
+}
+
+.slot-booked {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-weight: 600;
+}
+
+.slot-matchmaking {
+    background-color: #ffedd5;
+    color: #9a3412;
+    border: 2px solid #fb923c;
+    font-weight: 600;
+}
+
+.slot-completed {
+    background-color: #e2e8f0;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.vietqr-img {
+    max-width: 210px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+}

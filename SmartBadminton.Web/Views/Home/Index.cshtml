@@ -1,0 +1,175 @@
+﻿@{
+    ViewData["Title"] = "Điều phối Sân & Ghép trận";
+}
+
+<div class="row g-3">
+    <!-- Left / Main: Timeline Grid -->
+    <div class="col-lg-8 col-xl-9">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="bi bi-calendar3 text-success me-2"></i>Lịch Đặt Sân Trực Quan (06:00 - 23:00)
+                    </h5>
+                    <small class="text-muted">Bấm vào ô trống (Xanh) để đặt sân, hoặc ô Vàng cam để xem &amp; ghép trận</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="date" id="datePicker" class="form-control form-control-sm" style="width: 160px;" />
+                    <button class="btn btn-success btn-sm" onclick="openNewBookingModal()">
+                        <i class="bi bi-plus-circle me-1"></i>Đặt sân nhanh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-3">
+                <!-- Legend -->
+                <div class="d-flex flex-wrap gap-3 mb-3 align-items-center small">
+                    <span class="d-flex align-items-center gap-1">
+                        <span class="badge slot-available px-2 py-1">Trống</span> Sẵn sàng đặt
+                    </span>
+                    <span class="d-flex align-items-center gap-1">
+                        <span class="badge slot-booked px-2 py-1">Đã đặt</span> Kín lịch
+                    </span>
+                    <span class="d-flex align-items-center gap-1">
+                        <span class="badge slot-matchmaking px-2 py-1">Tuyển người</span> Đang mở ghép trận
+                    </span>
+                    <span class="d-flex align-items-center gap-1">
+                        <span class="badge slot-completed px-2 py-1">Hoàn thành</span> Đã xong &amp; chia tiền
+                    </span>
+                    <span class="ms-auto text-warning-emphasis fw-semibold">
+                        <i class="bi bi-lightning-charge-fill"></i> Khung vàng: Giờ cao điểm (17:00 - 21:00)
+                    </span>
+                </div>
+
+                <!-- Grid Table -->
+                <div class="table-responsive">
+                    <table class="table timeline-table mb-0" id="timelineTable">
+                        <thead id="timelineHead"></thead>
+                        <tbody id="timelineBody">
+                            <tr><td colspan="5" class="text-center py-5 text-muted">Đang tải dữ liệu lịch sân...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Sidebar: Elo Matchmaking Suggestions -->
+    <div class="col-lg-4 col-xl-3">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-dark">
+                    <i class="bi bi-people-fill text-warning me-2"></i>Kèo Ghép Trận Gợi Ý (Theo Elo)
+                </h6>
+                <small class="text-muted">Ưu tiên chênh lệch &le; 150 điểm Elo</small>
+            </div>
+            <div class="card-body p-3" id="matchmakingList">
+                <div class="text-center text-muted py-4">Đang tải danh sách kèo...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 1: Đặt sân mới -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-calendar-plus me-2"></i>Đặt Sân Cầu Lông</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Chọn sân</label>
+                        <select id="bookCourtId" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ngày đặt</label>
+                        <input type="date" id="bookDate" class="form-control" required />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Giờ bắt đầu</label>
+                            <select id="bookStartTime" class="form-select" required></select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Giờ kết thúc</label>
+                            <select id="bookEndTime" class="form-select" required></select>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="bookOpenMatchmaking" />
+                        <label class="form-check-label fw-semibold" for="bookOpenMatchmaking">
+                            Mở tuyển người ghép trận (Matchmaking)
+                        </label>
+                    </div>
+                    <div class="mb-3 d-none" id="neededPlayersGroup">
+                        <label class="form-label">Số người cần tuyển thêm</label>
+                        <input type="number" id="bookNeededPlayers" class="form-control" min="1" max="6" value="2" />
+                    </div>
+                    <div id="bookingErrorAlert" class="alert alert-danger d-none small mb-0"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-success" onclick="submitBooking()">
+                    <i class="bi bi-check-circle me-1"></i>Xác nhận đặt sân
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2: Chi tiết trận & Ghép trận -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="detailModalTitle">Chi tiết lịch sân</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailModalBody"></div>
+            <div class="modal-footer" id="detailModalFooter"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 3: Kết thúc trận & Chia tiền VietQR -->
+<div class="modal fade" id="billingModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-qr-code-scan me-2"></i>Kết Thúc Trận, Cập Nhật Elo &amp; Chia Tiền VietQR</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3 mb-3 p-3 bg-light rounded border" id="billingInputSection">
+                    <input type="hidden" id="billingBookingId" />
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Kết quả trận đấu (Cập nhật Elo)</label>
+                        <select id="billingWinningTeam" class="form-select">
+                            <option value="0">Đội A thắng</option>
+                            <option value="1">Đội B thắng</option>
+                            <option value="">Hòa (Không phân thắng bại)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Số quả cầu đã dùng</label>
+                        <input type="number" id="billingShuttleCount" class="form-control" min="0" value="4" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Đơn giá cầu (VNĐ/quả)</label>
+                        <input type="number" id="billingShuttlePrice" class="form-control" min="0" step="1000" value="25000" />
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100 fw-semibold" onclick="submitCompleteAndBill()">
+                            <i class="bi bi-calculator me-1"></i>Tính tiền
+                        </button>
+                    </div>
+                </div>
+
+                <div id="billingResultSection" class="d-none"></div>
+            </div>
+        </div>
+    </div>
+</div>
