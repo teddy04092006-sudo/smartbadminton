@@ -187,3 +187,5 @@ dotnet build
 dotnet test
 dotnet run --project SmartBadminton.Web
 ```
+
+[![CI](https://github.com/teddy04092006-sudo/smartbadminton/actions/workflows/ci.yml/badge.svg)](https://github.com/teddy04092006-sudo/smartbadminton/actions/workflows/ci.yml)
