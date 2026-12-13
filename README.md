@@ -174,3 +174,16 @@ SmartCourt Cầu Lông follows Clean / N-Layer Architecture on **ASP.NET Core 8*
 - `SmartBadminton.Infrastructure`: Entity Framework Core 8, SQL Server persistence (`IsolationLevel.Serializable`), and VietQR integration.
 - `SmartBadminton.Web`: MVC + Web API controllers and SignalR hubs for real-time court status updates.
 - `SmartBadminton.Tests`: Automated unit and integration tests.
+
+## Local Setup & Verification
+
+```bash
+# Option 1: Docker Compose
+docker-compose up -d --build
+
+# Option 2: .NET 8 CLI
+dotnet restore
+dotnet build
+dotnet test
+dotnet run --project SmartBadminton.Web
+```
