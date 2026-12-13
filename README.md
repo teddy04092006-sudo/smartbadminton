@@ -165,3 +165,12 @@ dotnet run --project SmartBadminton.Web
 | `POST` | `/api/matchmaking/{bookingId}/join` | Tham gia ghép trận (Đội A/B) |
 | `POST` | `/api/billing/{bookingId}/complete` | Kết thúc trận, tính Elo & sinh VietQR |
 | `PATCH` | `/api/billing/{bookingId}/participants/{participantId}/paid` | Cập nhật trạng thái đã thanh toán |
+
+## Architecture Overview
+
+SmartCourt Cầu Lông follows Clean / N-Layer Architecture on **ASP.NET Core 8**:
+- `SmartBadminton.Domain`: Core entities, value objects, and domain rules.
+- `SmartBadminton.Application`: Use cases, concurrency-safe booking (`SemaphoreSlim`), and Elo matchmaking services.
+- `SmartBadminton.Infrastructure`: Entity Framework Core 8, SQL Server persistence (`IsolationLevel.Serializable`), and VietQR integration.
+- `SmartBadminton.Web`: MVC + Web API controllers and SignalR hubs for real-time court status updates.
+- `SmartBadminton.Tests`: Automated unit and integration tests.
